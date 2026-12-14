@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Claude & ChatGPT for Overleaf",
+  "short_name": "Overleaf Assistant",
+  "version": "0.1.0",
+  "description": "Ask Claude or ChatGPT about the file open in Overleaf, rewrite selected text and apply the edit. Runs through your local Claude Code and Codex logins.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmpbd4vxibXK45ZFTcGJTVR/cVz4SjzF+YEF9FzPaw1dsEvqXHBwhbFRmA3VmVhCdiOPh/6nFymZT1sGxexSQqDlYqvOD91tsmoQtMJ/F+POoELeMZUfJabAWhBxJnU1e8dF92bDM2A+a+GO/+vFwjxHZWxBh/zm5Ms7w0+bMfkK0q7ntZsMCDIqWB+C+MQi1x7pIQzEuIuKlv4cPMhJHR6DiNU8fm/fnp3+2Nd1GSD5AsS0aaYHRK3U8Mr7VsJTrD/yMZ9Nx2I/UAJwDP/5Zf36n/MZQCYdGgWZ994apGzY1ncCkPSoHpD53fX26SCBUGE5UpNUEY1fs+H11tpJFMwIDAQAB",
+  "permissions": [
+    "sidePanel",
+    "scripting",
+    "storage",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://www.overleaf.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "panel/panel.html"
+  },
+  "action": {
+    "default_title": "Open the Overleaf assistant",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Open the Overleaf assistant"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

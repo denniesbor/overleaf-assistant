@@ -1,0 +1,17 @@
+{
+  "name": "overleaf-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome side panel that brings Claude and ChatGPT into the Overleaf editor through the local Claude Code and Codex CLIs.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:live": "node scripts/live-check.js",
+    "install-host": "node bridge/install.js",
+    "uninstall-host": "node bridge/uninstall.js",
+    "icons": "node scripts/make-icons.js"
+  }
+}

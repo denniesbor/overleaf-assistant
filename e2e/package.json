@@ -1,0 +1,15 @@
+{
+  "name": "overleaf-assistant-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Real-browser test of the extension. Kept apart so the extension and bridge themselves need no packages.",
+  "scripts": {
+    "test": "node run.js"
+  },
+  "devDependencies": {
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.44.3",
+    "cm-view-old": "npm:@codemirror/view@6.38.1",
+    "puppeteer-core": "^26.1.0"
+  }
+}

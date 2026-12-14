@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overleaf Assistant</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="provider" role="radiogroup" aria-label="Assistant">
+        <button type="button" role="radio" data-provider="claude" aria-checked="true">Claude</button>
+        <button type="button" role="radio" data-provider="codex" aria-checked="false">ChatGPT</button>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="new-chat" class="icon-button" title="New chat" aria-label="New chat">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg>
+        </button>
+        <button type="button" id="open-settings" class="icon-button" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 6h7M15 6h1M4 14h1M9 14h7" />
+            <circle cx="13" cy="6" r="2" />
+            <circle cx="7" cy="14" r="2" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="thread" class="thread" aria-live="polite"></main>
+
+    <footer class="composer">
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="context" class="chips" aria-label="Sent with your request"></div>
+      <div id="actions" class="chips actions" aria-label="Quick actions"></div>
+      <form id="form" class="box">
+        <textarea id="input" rows="1" placeholder="Ask about this file" aria-label="Message"></textarea>
+        <div class="box-row">
+          <select id="model" aria-label="Model"></select>
+          <select id="effort" aria-label="Reasoning effort"></select>
+          <span class="spacer"></span>
+          <button type="submit" id="send" class="send" aria-label="Send">
+            <svg class="when-idle" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9" /></svg>
+            <svg class="when-busy" viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="8" height="8" rx="1.5" /></svg>
+          </button>
+        </div>
+      </form>
+    </footer>
+
+    <section id="settings" class="sheet" aria-label="Settings" hidden>
+      <header class="sheet-top">
+        <h2>Settings</h2>
+        <button type="button" id="close-settings" class="icon-button" title="Close" aria-label="Close settings">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9" /></svg>
+        </button>
+      </header>
+      <div class="sheet-body">
+        <label class="check">
+          <input type="checkbox" id="set-include-file" />
+          <span>
+            <strong>Send the open file with each request</strong>
+            <small>Turn this off to send only what you select.</small>
+          </span>
+        </label>
+
+        <label class="field">
+          <strong>Longest file excerpt, in characters</strong>
+          <input type="number" id="set-max-chars" min="4000" max="600000" step="1000" />
+          <small>Longer files are sent as their opening plus the part around your cursor.</small>
+        </label>
+
+        <label class="field">
+          <strong>Standing instructions</strong>
+          <textarea id="set-instructions" rows="4" placeholder="For example: Use British spelling. Keep sentences short."></textarea>
+          <small>Added to every request, for both assistants.</small>
+        </label>
+
+        <div class="field">
+          <strong>Other Overleaf sites</strong>
+          <textarea id="set-origins" rows="2" placeholder="https://overleaf.example.edu" aria-label="Other Overleaf sites, one address per line"></textarea>
+          <small>For a self-hosted Overleaf. One address per line. Chrome will ask you to allow each one.</small>
+          <button type="button" id="grant-origins" class="button">Allow these sites</button>
+        </div>
+
+        <div class="field">
+          <strong>Local bridge</strong>
+          <p id="bridge-status" class="status-line"></p>
+          <button type="button" id="reconnect" class="button">Reconnect</button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>
